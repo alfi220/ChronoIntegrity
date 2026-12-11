@@ -105,37 +105,30 @@
 <body class="font-sans antialiased min-h-screen flex flex-col">
 
     <!-- =================================================================== -->
-    <!-- 1. HEADER LUCU DENGAN MASKOT BIMO & STREAK JUJUR                    -->
+    <!-- 1. HEADER LUCU DENGAN MASKOT BIMO, STREAK JUJUR & AKSI CEPAT        -->
     <!-- =================================================================== -->
-    <header class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 pb-3">
+    <header class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 pb-2">
         <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-[#F2EAE1] shadow-bubbly flex flex-col md:flex-row md:items-center justify-between gap-4">
 
             <!-- Sapaan Maskot Bimo -->
             <div class="flex items-center gap-3.5 sm:gap-4">
-                <!-- SVG Maskot Bimo (Teman Belajar Beruang-Robot Lucu) -->
                 <div id="bimo-avatar" class="bimo-float w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#FFF3E6] border-2 border-[#FFD6B8] flex items-center justify-center shrink-0 shadow-sm">
                     <svg id="bimo-svg" class="w-12 h-12" viewBox="0 0 80 80" fill="none">
-                        <!-- Antena -->
                         <line x1="40" y1="8" x2="40" y2="17" stroke="#FF8A71" stroke-width="4" stroke-linecap="round"/>
                         <circle cx="40" cy="7" r="4.5" fill="#FFD166"/>
-                        <!-- Telinga -->
                         <circle cx="20" cy="24" r="9" fill="#FF8A71"/>
                         <circle cx="20" cy="24" r="4.5" fill="#FFD6CC"/>
                         <circle cx="60" cy="24" r="9" fill="#FF8A71"/>
                         <circle cx="60" cy="24" r="4.5" fill="#FFD6CC"/>
-                        <!-- Kepala -->
                         <rect x="15" y="18" width="50" height="44" rx="20" fill="#FFFDF9" stroke="#3D352E" stroke-width="3.5"/>
-                        <!-- Pipi Merona -->
                         <ellipse cx="25" cy="44" rx="4.5" ry="2.8" fill="#FFB3A7"/>
                         <ellipse cx="55" cy="44" rx="4.5" ry="2.8" fill="#FFB3A7"/>
-                        <!-- Mata (Bisa berubah ekspresi lewat JS) -->
                         <g id="bimo-eyes">
                             <circle cx="30" cy="36" r="3.5" fill="#3D352E"/>
                             <circle cx="31.2" cy="34.8" r="1.2" fill="#FFFFFF"/>
                             <circle cx="50" cy="36" r="3.5" fill="#3D352E"/>
                             <circle cx="51.2" cy="34.8" r="1.2" fill="#FFFFFF"/>
                         </g>
-                        <!-- Mulut Senyum -->
                         <path id="bimo-mouth" d="M35 45 Q40 50 45 45" stroke="#3D352E" stroke-width="3" stroke-linecap="round" fill="none"/>
                     </svg>
                 </div>
@@ -155,8 +148,8 @@
                 </div>
             </div>
 
-            <!-- Kanan: Streak Jujur & Tombol Tentang Proyek -->
-            <div class="flex items-center justify-between md:justify-end gap-2.5">
+            <!-- Kanan: Streak Jujur, Data Contoh & Tentang Proyek -->
+            <div class="flex flex-wrap items-center justify-between md:justify-end gap-2">
                 <div class="px-3.5 py-2 rounded-2xl bg-[#FFF6DB] border-2 border-[#FFE399] flex items-center gap-2">
                     <span class="text-base">🔥</span>
                     <div class="leading-tight">
@@ -164,6 +157,12 @@
                         <span class="text-xs sm:text-sm font-extrabold text-cocoa"><span id="honest-count">0</span> Tugas Mandiri</span>
                     </div>
                 </div>
+
+                <button type="button" onclick="loadDemoSampleTasks(true)" title="Isi data contoh untuk demo atau uji coba"
+                    class="btn-bouncy px-3 py-2.5 rounded-2xl bg-[#E6FAF8] hover:bg-[#D2F4F0] border-2 border-[#BCEAE5] text-xs font-extrabold text-[#248A83] flex items-center gap-1 shrink-0">
+                    <span>✨</span>
+                    <span>Muat Data Contoh</span>
+                </button>
 
                 <button type="button" onclick="openProjectModal()"
                     class="btn-bouncy px-3.5 py-2.5 rounded-2xl bg-[#F4EFEA] hover:bg-[#EAE2D9] border-2 border-[#E4DAD0] shadow-btn-soft text-xs font-extrabold text-cocoa flex items-center gap-1.5 shrink-0">
@@ -175,6 +174,23 @@
     </header>
 
     <!-- =================================================================== -->
+    <!-- BANNER PENGINGAT DEADLINE MENDESAK (< 24 JAM)                         -->
+    <!-- =================================================================== -->
+    <div id="urgent-reminder-banner" class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-2 hidden animate-pop">
+        <div class="rounded-2xl bg-[#FFF0EC] border-2 border-[#FFB8A8] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-sm">
+            <div class="flex items-center gap-2.5">
+                <span class="text-xl shrink-0">🚨</span>
+                <p id="urgent-reminder-text" class="text-xs sm:text-sm font-extrabold text-[#B83924]">
+                    Ada tugas yang tenggatnya kurang dari 24 jam!
+                </p>
+            </div>
+            <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-white/80 text-[#B83924] self-start sm:self-auto shrink-0">
+                Cicil langkah 1 dulu!
+            </span>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
     <!-- MAIN SINGLE-SCREEN CONTENT                                          -->
     <!-- =================================================================== -->
     <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-4 space-y-6 flex-1">
@@ -183,22 +199,24 @@
         <!-- 2. BAR TAMBAH TUGAS CEPAT (SUPER GAMPANG & 1-TAP)               -->
         <!-- =============================================================== -->
         <section class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-[#F2EAE1] shadow-bubbly">
-            <div class="flex items-center gap-2 mb-3.5">
-                <span class="text-lg">✏️</span>
-                <h2 class="font-display text-lg font-bold text-cocoa">Tambah Tugas Cepat (Otomatis Dipecah Jadi 3 Langkah Mudah!)</h2>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                <div class="flex items-center gap-2">
+                    <span class="text-lg">✏️</span>
+                    <h2 class="font-display text-lg font-bold text-cocoa">Tambah Tugas Cepat (Otomatis Dipecah Jadi 3 Langkah Mudah!)</h2>
+                </div>
+                <span id="deadline-schedule-hint" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#FAF6F2] text-cocoaLight">
+                    Cek jadwal hari tenggat otomatis aktif
+                </span>
             </div>
 
             <form id="quick-task-form" class="space-y-4">
-                <!-- Baris 1: Input Judul Tugas -->
                 <div>
                     <input type="text" id="task-title-input" required
                         placeholder="Lagi ada tugas apa nih? Contoh: Laporan Praktikum Rangkaian Listrik..."
-                        class="w-full px-4 py-3.5 rounded-2xl bg-[#FFFDF9] border-2 border-[#E9DFD5] focus:border-peach focus:outline-none text-sm sm:text-base font-bold text-cocoa placeholder:text-[#B5A99E] transition">
+                        class="w-full px-4 py-3.5 rounded-2xl bg-[#FFFDF9] border-2 border-[#E9DFD5] focus:border-peach focus:outline-none text-sm font-bold text-cocoa placeholder:text-[#B5A99E]">
                 </div>
 
-                <!-- Baris 2: Pilih Kategori Lucu & Deadline Cepat -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
                     <!-- Kategori Pills (6 Kolom) -->
                     <div class="lg:col-span-6 space-y-1.5">
                         <span class="block text-xs font-extrabold text-cocoaLight">1. Pilih Jenis Tugas:</span>
@@ -219,10 +237,14 @@
                                 class="cat-chip px-3.5 py-2 rounded-2xl text-xs font-bold border-2 border-[#EFE8E0] bg-[#FAF6F2] text-cocoaLight hover:border-peach/50 transition">
                                 📚 Kuis/Ujian
                             </button>
+                            <button type="button" data-cat="🚀 Tugas Besar" onclick="selectCategory(this)"
+                                class="cat-chip px-3.5 py-2 rounded-2xl text-xs font-bold border-2 border-[#EFE8E0] bg-[#FAF6F2] text-cocoaLight hover:border-peach/50 transition">
+                                🚀 Tugas Besar
+                            </button>
                         </div>
                     </div>
 
-                    <!-- Deadline Quick Chips (6 Kolom) -->
+                    <!-- Deadline Quick Chips -->
                     <div class="lg:col-span-6 space-y-1.5">
                         <span class="block text-xs font-extrabold text-cocoaLight">2. Kapan Dikumpulin?</span>
                         <div class="flex flex-wrap items-center gap-2" id="deadline-chips">
@@ -244,19 +266,37 @@
                     </div>
                 </div>
 
-                <!-- Tombol Submit Bouncy -->
-                <div class="pt-1">
+                <div class="pt-1 flex flex-wrap items-center gap-3">
                     <button type="submit"
                         class="btn-bouncy w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-peach hover:bg-peachDark text-white font-display text-base font-semibold shadow-btn-peach flex items-center justify-center gap-2">
                         <span>✨</span>
                         <span>+ Tambah & Pecah Tugas</span>
                     </button>
+                    <span id="live-date-status" class="text-xs font-bold text-cocoaLight"></span>
                 </div>
             </form>
         </section>
 
         <!-- =============================================================== -->
-        <!-- 3. COZY 2-COLUMN LAYOUT: DAFTAR TUGAS & TEMAN FOKUS 25 MENIT    -->
+        <!-- 3. TIMELINE DEADLINE MINGGUAN (BIAR GAK NUMPUK TIBA-TIBA)        -->
+        <!-- =============================================================== -->
+        <section class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-[#F2EAE1] shadow-bubbly space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="text-lg">🗓️</span>
+                    <h2 class="font-display text-lg font-bold text-cocoa">Timeline Deadline 7 Hari Ke Depan</h2>
+                </div>
+                <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#EEF4FF] text-[#3B76E1]">
+                    Pantau Penumpukan Tugas
+                </span>
+            </div>
+            <div id="weekly-timeline-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+                <!-- Dirender lewat JS -->
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 4. COZY 2-COLUMN LAYOUT: DAFTAR TUGAS & PANEL FOKUS/JADWAL/STATS  -->
         <!-- =============================================================== -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
@@ -272,14 +312,15 @@
                     </span>
                 </div>
 
-                <!-- Container Kartu Tugas -->
                 <div id="task-cards-container" class="space-y-4">
                     <!-- Kartu tugas dirender di sini -->
                 </div>
             </section>
 
-            <!-- KOLOM KANAN (5 Kolom): TEMAN FOKUS 25 MENIT (COZY TIMER) -->
-            <aside class="lg:col-span-5 lg:sticky lg:top-5">
+            <!-- KOLOM KANAN (5 Kolom): TEMAN FOKUS 25 MENIT + JADWAL MINGGUAN + TARGET & EXPORT -->
+            <aside class="lg:col-span-5 space-y-5">
+
+                <!-- Kartu A: Teman Fokus 25 Menit + Target Harian -->
                 <div class="bg-white rounded-3xl p-6 border-2 border-[#F2EAE1] shadow-bubbly text-center space-y-4">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#EFE9FE] text-[#6D4AFF]">
@@ -297,9 +338,8 @@
                         <p class="text-xs font-semibold text-cocoaLight mt-0.5">Cicil bentar aja, biar nggak numpuk!</p>
                     </div>
 
-                    <!-- Lingkaran Progres Timer Lucu -->
-                    <div class="relative w-48 h-48 mx-auto flex items-center justify-center my-2">
-                        <svg class="w-48 h-48" viewBox="0 0 180 180">
+                    <div class="relative w-44 h-44 mx-auto flex items-center justify-center my-1">
+                        <svg class="w-44 h-44" viewBox="0 0 180 180">
                             <circle cx="90" cy="90" r="76" stroke="#F4ECE3" stroke-width="12" fill="#FFFDF9" />
                             <circle id="cozy-timer-ring" cx="90" cy="90" r="76" stroke="#4ECDC4" stroke-width="12" fill="transparent"
                                 stroke-dasharray="477.52" stroke-dashoffset="0" stroke-linecap="round"
@@ -311,14 +351,23 @@
                         </div>
                     </div>
 
-                    <!-- Pesan Semangat Bimo -->
-                    <div class="p-3.5 rounded-2xl bg-[#FFF8E7] border-2 border-[#FFE9B3]">
+                    <!-- Target Sesi Fokus Harian -->
+                    <div class="p-3 rounded-2xl bg-[#F4FBF9] border-2 border-[#D4F0EC] text-left space-y-1.5">
+                        <div class="flex items-center justify-between text-xs font-extrabold">
+                            <span class="text-cocoa">🎯 Target Fokus Hari Ini</span>
+                            <span id="daily-focus-label" class="text-mintDark">0 / 2 Sesi</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-[#E1F3F0] overflow-hidden">
+                            <div id="daily-focus-bar" class="h-full bg-mint rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="p-3 rounded-2xl bg-[#FFF8E7] border-2 border-[#FFE9B3]">
                         <p id="bimo-timer-quote" class="text-xs sm:text-sm font-bold text-cocoa leading-relaxed">
                             "Semangat! 25 menit aja kok, abis ini istirahat minum teh~ 🍵"
                         </p>
                     </div>
 
-                    <!-- Tombol Kontrol Timer -->
                     <div class="flex items-center justify-center gap-3 pt-1">
                         <button type="button" onclick="toggleCozyTimer()" id="cozy-play-btn"
                             class="btn-bouncy flex-1 py-3.5 px-5 rounded-2xl bg-mint hover:bg-mintDark text-white font-display text-base font-semibold shadow-btn-mint flex items-center justify-center gap-2">
@@ -331,12 +380,163 @@
                         </button>
                     </div>
                 </div>
+
+                <!-- Kartu B: Jadwal Kuliah, Praktikum & Organisasi Mingguan -->
+                <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-[#F2EAE1] shadow-bubbly space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-lg">🏫</span>
+                            <h3 class="font-display text-lg font-bold text-cocoa">Jadwal Kuliah & Praktikum</h3>
+                        </div>
+                        <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#FFF0EC] text-peachDark">
+                            Cek Hari Padat
+                        </span>
+                    </div>
+
+                    <form id="schedule-form" class="space-y-2.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                            <select id="sched-day"
+                                class="sm:col-span-4 px-3 py-2.5 rounded-2xl bg-[#FFFDF9] border-2 border-[#E9DFD5] text-xs font-extrabold text-cocoa focus:border-peach focus:outline-none">
+                                <option value="Senin">Senin</option>
+                                <option value="Selasa">Selasa</option>
+                                <option value="Rabu">Rabu</option>
+                                <option value="Kamis">Kamis</option>
+                                <option value="Jumat">Jumat</option>
+                                <option value="Sabtu">Sabtu</option>
+                            </select>
+                            <input type="text" id="sched-name" required
+                                placeholder="Contoh: Praktikum Elektronika / Rapat UKM"
+                                class="sm:col-span-8 px-3.5 py-2.5 rounded-2xl bg-[#FFFDF9] border-2 border-[#E9DFD5] text-xs font-bold text-cocoa placeholder:text-[#B5A99E] focus:border-peach focus:outline-none">
+                        </div>
+                        <button type="submit"
+                            class="btn-bouncy w-full py-2.5 px-4 rounded-2xl bg-[#FAF6F2] hover:bg-[#F1EAE2] border-2 border-[#E5DDD3] text-xs font-extrabold text-cocoa flex items-center justify-center gap-1.5">
+                            <span>➕</span>
+                            <span>Simpan ke Jadwal Mingguan</span>
+                        </button>
+                    </form>
+
+                    <!-- Ringkasan Hari Padat vs Luang -->
+                    <div id="busy-days-summary" class="text-xs font-bold text-cocoaLight bg-[#FFFDF9] border-2 border-[#F2EAE1] rounded-2xl p-3">
+                        <!-- Dirender lewat JS -->
+                    </div>
+
+                    <!-- Daftar Jadwal Tersimpan -->
+                    <div id="schedule-list" class="space-y-2 max-h-52 overflow-y-auto pr-0.5">
+                        <!-- Dirender lewat JS -->
+                    </div>
+                </div>
+
+                <!-- Kartu C: Statistik Anti-Joki & Export Ringkasan Uji Coba -->
+                <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-[#F2EAE1] shadow-bubbly space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="text-lg">📊</span>
+                            <h3 class="font-display text-lg font-bold text-cocoa">Progres & Uji Coba</h3>
+                        </div>
+                        <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#E6FAF8] text-[#248A83]">
+                            Civic Integrity
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="p-2.5 rounded-2xl bg-[#FFF6DB] border border-[#FFE399]">
+                            <span id="stat-honest" class="block font-display text-lg font-bold text-cocoa">0</span>
+                            <span class="text-[10px] font-extrabold text-[#9A7414]">Tugas Jujur</span>
+                        </div>
+                        <div class="p-2.5 rounded-2xl bg-[#E6FAF8] border border-[#C6EFEA]">
+                            <span id="stat-steps" class="block font-display text-lg font-bold text-[#248A83]">0</span>
+                            <span class="text-[10px] font-extrabold text-[#248A83]">Langkah Beres</span>
+                        </div>
+                        <div class="p-2.5 rounded-2xl bg-[#EFE9FE] border border-[#DDD2FD]">
+                            <span id="stat-focus-mins" class="block font-display text-lg font-bold text-[#6D4AFF]">0m</span>
+                            <span class="text-[10px] font-extrabold text-[#6D4AFF]">Waktu Fokus</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <button type="button" onclick="downloadTrialSummary()"
+                            class="btn-bouncy flex-1 py-2.5 px-3.5 rounded-2xl bg-mint hover:bg-mintDark text-white font-display text-xs font-semibold shadow-btn-mint flex items-center justify-center gap-1.5">
+                            <span>📥</span>
+                            <span>Download Ringkasan (.txt)</span>
+                        </button>
+                        <button type="button" onclick="copyTrialSummary()" id="copy-summary-btn"
+                            class="btn-bouncy py-2.5 px-3.5 rounded-2xl bg-[#F4EFEA] hover:bg-[#EAE2D9] border-2 border-[#E4DAD0] text-xs font-extrabold text-cocoa flex items-center justify-center gap-1.5">
+                            <span>📋</span>
+                            <span>Salin Teks</span>
+                        </button>
+                    </div>
+                    <p id="export-feedback" class="text-[11px] font-bold text-mintDark hidden"></p>
+                </div>
+
             </aside>
         </div>
     </main>
 
     <!-- =================================================================== -->
-    <!-- MODAL 1: IKRAR LUCU "NO JOKI-JOKI CLUB"                             -->
+    <!-- MODAL 1: BANTUAN BELAJAR SEHAT (ANTI-JOKI SAAT MATERI SUSAH)       -->
+    <!-- =================================================================== -->
+    <div id="healthy-help-modal" class="fixed inset-0 z-50 hidden bg-[#3D352E]/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 border-4 border-[#CFECE9] shadow-2xl animate-pop space-y-4">
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#E6FAF8] text-[#248A83]">
+                        Alternatif Sehat • Anti-Joki
+                    </span>
+                    <h3 class="font-display text-xl sm:text-2xl font-bold text-cocoa mt-1.5">
+                        Bantuan Belajar Sehat 🤝
+                    </h3>
+                    <p id="help-task-subtitle" class="text-xs font-bold text-cocoaLight mt-0.5">Tugas: -</p>
+                </div>
+                <button type="button" onclick="closeHealthyHelpModal()"
+                    class="w-9 h-9 rounded-full bg-[#F4EFEA] hover:bg-[#E6DDD4] text-cocoa font-extrabold flex items-center justify-center shrink-0">
+                    ✕
+                </button>
+            </div>
+
+            <p class="text-xs sm:text-sm font-semibold text-cocoaLight leading-relaxed">
+                Materi terasa berat? Jangan buru-buru nyari joki ya! Coba cara sehat yang sesuai nilai Pancasila:
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="p-3.5 rounded-2xl bg-[#FFF8E7] border-2 border-[#FFE6A3] space-y-1">
+                    <span class="text-xs font-extrabold text-[#9A7414] block">🤝 Ajak Teman Diskusi (Sila ke-3)</span>
+                    <p class="text-xs font-semibold text-cocoaLight">
+                        Belajar bareng teman sekelas atau satu kelompok praktikum—saling jelasin konsep bikin lebih paham!
+                    </p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-[#EEF4FF] border-2 border-[#D2E3FF] space-y-1">
+                    <span class="text-xs font-extrabold text-[#2D5FB8] block">💬 Tanya Dosen / Asprak (Sila ke-4)</span>
+                    <p class="text-xs font-semibold text-cocoaLight">
+                        Sampaikan bagian mana yang bikin bingung dengan sopan saat jam kuliah, praktikum, atau konsultasi.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Catatan Poin Susah per Tugas -->
+            <div class="space-y-1.5 pt-1">
+                <label for="tough-note-textarea" class="block text-xs font-extrabold text-cocoa">
+                    📝 Catat Poin Susah di Tugas Ini:
+                </label>
+                <textarea id="tough-note-textarea" rows="3"
+                    placeholder="Tulis bagian rumus, error koding, atau konsep yang masih bikin bingung biar gampang ditanyain..."
+                    class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FFFDF9] border-2 border-[#E9DFD5] focus:border-mint focus:outline-none text-xs sm:text-sm font-bold text-cocoa placeholder:text-[#B5A99E]"></textarea>
+            </div>
+
+            <div class="flex items-center justify-end gap-2.5 pt-1">
+                <button type="button" onclick="closeHealthyHelpModal()"
+                    class="btn-bouncy px-4 py-2.5 rounded-2xl bg-[#F4EFEA] text-cocoaLight font-extrabold text-xs">
+                    Tutup
+                </button>
+                <button type="button" onclick="saveToughNote()"
+                    class="btn-bouncy px-5 py-2.5 rounded-2xl bg-mint hover:bg-mintDark text-white font-display text-sm font-semibold shadow-btn-mint">
+                    💾 Simpan Catatan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 2: IKRAR LUCU "NO JOKI-JOKI CLUB"                             -->
     <!-- =================================================================== -->
     <div id="pledge-modal" class="fixed inset-0 z-50 hidden bg-[#3D352E]/50 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 border-4 border-[#FFE399] shadow-2xl text-center animate-pop space-y-4">
@@ -362,7 +562,7 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- MODAL 2: TENTANG PROYEK KELOMPOK 5 FTE TELKOM UNIVERSITY & DEMO     -->
+    <!-- MODAL 3: TENTANG PROYEK KELOMPOK 5 FTE TELKOM UNIVERSITY & DEMO     -->
     <!-- =================================================================== -->
     <div id="project-modal" class="fixed inset-0 z-50 hidden bg-[#3D352E]/50 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 border-4 border-[#E3F6F5] shadow-2xl animate-pop space-y-5">
@@ -384,14 +584,13 @@
             <div class="p-4 rounded-2xl bg-[#FFFDF9] border-2 border-[#F2EAE1] space-y-2 text-xs sm:text-sm text-cocoaLight leading-relaxed">
                 <p>
                     Berdasarkan survei <strong class="text-cocoa">Kelompok 5 (47 mahasiswa Fakultas Teknik Elektro)</strong>,
-                    <strong class="text-peachDark">78,7%</strong> merasakan jadwal kuliah & praktikum sangat padat, dan deadline mepet menjadi salah satu pemicu godaan jasa joki.
+                    <strong class="text-peachDark">78,7%</strong> merasakan jadwal kuliah & praktikum sangat padat, dan kesibukan/deadline mepet menjadi pemicu yang sering disorot terkait godaan jasa joki.
                 </p>
                 <p>
-                    <strong class="text-cocoa">ChronoIntegrity</strong> hadir sebagai teman nugas santai yang otomatis memecah tugas besar menjadi 3 langkah kecil + sesi fokus 25 menit untuk mendukung gerakan <strong class="text-mintDark">Civic Integrity & Nilai Pancasila</strong>.
+                    <strong class="text-cocoa">ChronoIntegrity</strong> hadir sebagai alat bantu pencegahan anti-ribet: memecah tugas menjadi 3 langkah kecil, mengecek kepadatan jadwal harian, menyediakan bantuan belajar sehat, dan melatih fokus belajar mandiri sesuai semangat <strong class="text-mintDark">Civic Integrity & Nilai Pancasila</strong>.
                 </p>
             </div>
 
-            <!-- Daftar 7 Anggota Kelompok 5 -->
             <div>
                 <h4 class="font-display text-sm font-bold text-cocoa mb-2">
                     👥 Tim Kelompok 5 — S1 Teknik Biomedis (FTE Tel-U):
@@ -407,17 +606,16 @@
                 </div>
             </div>
 
-            <!-- Kontrol Demo untuk Video / Poster Proyek -->
             <div class="p-4 rounded-2xl bg-[#FFF8E7] border-2 border-[#FFE6A3] space-y-2.5">
                 <span class="block text-xs font-extrabold text-[#9A7414]">🎬 Tombol Bantu Demo Video & Uji Coba:</span>
                 <div class="flex flex-wrap gap-2">
-                    <button type="button" onclick="loadDemoSampleTasks()"
+                    <button type="button" onclick="loadDemoSampleTasks(false)"
                         class="btn-bouncy px-4 py-2.5 rounded-2xl bg-peach text-white font-extrabold text-xs shadow-btn-peach">
-                        ✨ Isi Contoh Tugas Kuliah
+                        ✨ Muat Data Contoh
                     </button>
-                    <button type="button" onclick="resetAllTasksToEmpty()"
+                    <button type="button" onclick="resetAllData()"
                         class="btn-bouncy px-4 py-2.5 rounded-2xl bg-white border-2 border-[#E6DDD4] text-cocoa font-extrabold text-xs">
-                        🧹 Kosongkan Daftar
+                        🧹 Reset Data
                     </button>
                 </div>
             </div>
@@ -425,19 +623,25 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- JAVASCRIPT LOGIKA APLIKASI SUPER SIMPEL                             -->
+    <!-- JAVASCRIPT LOGIKA APLIKASI                                          -->
     <!-- =================================================================== -->
     <script>
-        const STORAGE_KEY = 'chronointegrity_cute_v1';
+        const STORAGE_KEY = 'chronointegrity_cute_v2';
+        const HARI_INDO = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
 
         let appState = {
             tasks: [],
-            honestCompletedCount: 1
+            schedules: [],
+            honestCompletedCount: 0,
+            completedStepsTotal: 0,
+            focusSessionsToday: 0,
+            focusDateKey: ''
         };
 
         let selectedCategory = '🔬 Praktikum';
         let selectedDeadlineDate = '';
         let pendingPledgeTaskId = null;
+        let activeHelpTaskId = null;
 
         // Timer State (25 Menit)
         const TOTAL_FOCUS_SEC = 25 * 60;
@@ -451,13 +655,167 @@
         let isRainPlaying = false;
 
         // =====================================================================
-        // INISIALISASI
+        // RENDER DAFTAR KARTU TUGAS LUCU & HELPER UI
         // =====================================================================
-        document.addEventListener('DOMContentLoaded', () => {
-            setDefaultTomorrowDate();
-            loadFromStorage();
-            renderAll();
-        });
+        function updateBimoMood(mood, speechText) {
+            const speechEl = document.getElementById('bimo-speech');
+            const eyesEl = document.getElementById('bimo-eyes');
+            const mouthEl = document.getElementById('bimo-mouth');
+            if (speechEl && speechText) speechEl.textContent = speechText;
+            if (!eyesEl || !mouthEl) return;
+
+            if (mood === 'happy') {
+                eyesEl.innerHTML = `
+                    <path d="M26 37 Q30 32 34 37" stroke="#3D352E" stroke-width="3" stroke-linecap="round" fill="none"/>
+                    <path d="M46 37 Q50 32 54 37" stroke="#3D352E" stroke-width="3" stroke-linecap="round" fill="none"/>
+                `;
+                mouthEl.setAttribute('d', 'M34 44 Q40 52 46 44');
+            } else if (mood === 'focus') {
+                eyesEl.innerHTML = `
+                    <circle cx="30" cy="36" r="3.5" fill="#3D352E"/>
+                    <circle cx="50" cy="36" r="3.5" fill="#3D352E"/>
+                    <line x1="25" y1="31" x2="34" y2="33" stroke="#3D352E" stroke-width="2.5" stroke-linecap="round"/>
+                    <line x1="55" y1="31" x2="46" y2="33" stroke="#3D352E" stroke-width="2.5" stroke-linecap="round"/>
+                `;
+                mouthEl.setAttribute('d', 'M36 46 L44 46');
+            } else {
+                eyesEl.innerHTML = `
+                    <circle cx="30" cy="36" r="3.5" fill="#3D352E"/>
+                    <circle cx="31.2" cy="34.8" r="1.2" fill="#FFFFFF"/>
+                    <circle cx="50" cy="36" r="3.5" fill="#3D352E"/>
+                    <circle cx="51.2" cy="34.8" r="1.2" fill="#FFFFFF"/>
+                `;
+                mouthEl.setAttribute('d', 'M35 45 Q40 50 45 45');
+            }
+        }
+
+        function selectCategory(btn) {
+            selectedCategory = btn.getAttribute('data-cat');
+            document.querySelectorAll('.cat-chip').forEach(el => {
+                el.className = 'cat-chip px-3.5 py-2 rounded-2xl text-xs font-bold border-2 border-[#EFE8E0] bg-[#FAF6F2] text-cocoaLight hover:border-peach/50 transition';
+            });
+            btn.className = 'cat-chip px-3.5 py-2 rounded-2xl text-xs font-extrabold border-2 border-peach bg-[#FFF0EC] text-peachDark transition';
+        }
+
+        function selectQuickDeadline(btn, days) {
+            selectedDeadlineDate = getDateOffsetStr(days);
+            document.getElementById('custom-date-input').value = selectedDeadlineDate;
+            document.querySelectorAll('.dl-chip').forEach(el => {
+                el.className = 'dl-chip px-3.5 py-2 rounded-2xl text-xs font-bold border-2 border-[#EFE8E0] bg-[#FAF6F2] text-cocoaLight hover:border-mint/50 transition';
+            });
+            btn.className = 'dl-chip px-3.5 py-2 rounded-2xl text-xs font-extrabold border-2 border-mint bg-[#E6FAF8] text-[#248A83] transition';
+            updateLiveDeadlineScheduleHint();
+        }
+
+        function selectCustomDate(input) {
+            if (!input.value) return;
+            selectedDeadlineDate = input.value;
+            document.querySelectorAll('.dl-chip').forEach(el => {
+                el.className = 'dl-chip px-3.5 py-2 rounded-2xl text-xs font-bold border-2 border-[#EFE8E0] bg-[#FAF6F2] text-cocoaLight hover:border-mint/50 transition';
+            });
+            updateLiveDeadlineScheduleHint();
+        }
+
+        function getDayScheduleInfo(dateStr) {
+            const dayName = getIndonesianDayName(dateStr);
+            const daySchedules = appState.schedules.filter(s => s.day === dayName);
+            const sameDayTasks = appState.tasks.filter(t => t.dueDate === dateStr);
+            return { dayName, daySchedules, sameDayTasks };
+        }
+
+        function updateLiveDeadlineScheduleHint() {
+            const hintEl = document.getElementById('deadline-schedule-hint');
+            const liveStatusEl = document.getElementById('live-date-status');
+            if (!selectedDeadlineDate) return;
+
+            const { dayName, daySchedules, sameDayTasks } = getDayScheduleInfo(selectedDeadlineDate);
+            if (hintEl) {
+                if (daySchedules.length > 0 || sameDayTasks.length > 0) {
+                    hintEl.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-[#FFF6DB] text-[#9A7414]';
+                    hintEl.textContent = `⚠️ Hari ${dayName}: ${daySchedules.length} jadwal & ${sameDayTasks.length} tugas lain`;
+                } else {
+                    hintEl.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-[#E6FAF8] text-[#248A83]';
+                    hintEl.textContent = `🌿 Hari ${dayName} masih luang!`;
+                }
+            }
+            if (liveStatusEl) {
+                liveStatusEl.textContent = `Target dikumpulkan: ${dayName}, ${selectedDeadlineDate}`;
+            }
+        }
+
+        function renderUrgentBanner() {
+            const banner = document.getElementById('urgent-reminder-banner');
+            const textEl = document.getElementById('urgent-reminder-text');
+            if (!banner || !textEl) return;
+
+            const urgentTasks = appState.tasks.filter(t => getDeadlineBadgeInfo(t.dueDate).urgent24h);
+            if (urgentTasks.length === 0) {
+                banner.classList.add('hidden');
+                return;
+            }
+
+            banner.classList.remove('hidden');
+            const firstTitle = urgentTasks[0].title;
+            textEl.textContent = urgentTasks.length === 1
+                ? `Mendesak (<24 jam): "${firstTitle}" tenggatnya sudah dekat!`
+                : `Ada ${urgentTasks.length} tugas mendesak (<24 jam), termasuk "${firstTitle}"!`;
+        }
+
+        function renderWeeklyTimeline() {
+            const grid = document.getElementById('weekly-timeline-grid');
+            if (!grid) return;
+
+            const cards = [];
+            for (let i = 0; i < 7; i++) {
+                const dateStr = getDateOffsetStr(i);
+                const d = new Date(dateStr + 'T00:00:00');
+                const dayLabel = i === 0 ? 'Hari Ini' : (i === 1 ? 'Besok' : HARI_INDO[d.getDay()]);
+                const dateShort = `${d.getDate()}/${d.getMonth() + 1}`;
+                const tasksOnDay = appState.tasks.filter(t => t.dueDate === dateStr);
+                const isCrowded = tasksOnDay.length >= 2;
+                const hasTask = tasksOnDay.length === 1;
+
+                const cardCls = isCrowded
+                    ? 'bg-[#FFF0EC] border-[#FFB8A8]'
+                    : (hasTask ? 'bg-[#FFF9E6] border-[#FFE399]' : 'bg-[#FFFDF9] border-[#EFE8E0]');
+
+                cards.push(`
+                    <div class="p-3 rounded-2xl border-2 ${cardCls} flex flex-col justify-between min-h-[86px]">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-xs font-extrabold text-cocoa">${dayLabel}</span>
+                            <span class="text-[11px] font-bold text-cocoaLight">${dateShort}</span>
+                        </div>
+                        <div class="mt-2">
+                            ${tasksOnDay.length === 0
+                                ? `<span class="text-[11px] font-bold text-[#5C8B84]">🌿 Aman</span>`
+                                : `<span class="inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-full ${isCrowded ? 'bg-[#FFE2DF] text-[#D63B2F]' : 'bg-[#FFF0C2] text-[#9A7414]'}">
+                                    ${tasksOnDay.length} Tugas${isCrowded ? ' (Padat!)' : ''}
+                                   </span>`
+                            }
+                        </div>
+                    </div>
+                `);
+            }
+            grid.innerHTML = cards.join('');
+        }
+
+        function getDeadlineBadgeInfo(dueDateStr) {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const due = new Date(dueDateStr + 'T00:00:00');
+            const diffDays = Math.round((due - today) / (1000 * 60 * 60 * 24));
+
+            if (diffDays < 0) {
+                return { text: '🚨 Lewat deadline!', cls: 'bg-[#FFE2DF] text-[#D63B2F]', urgent24h: true };
+            }
+            if (diffDays === 0) {
+                return { text: '🔥 Hari ini!', cls: 'bg-[#FFE2DF] text-[#D63B2F]', urgent24h: true };
+            }
+            if (diffDays === 1) {
+                return { text: '🔥 Besok!', cls: 'bg-[#FFECD9] text-[#D4621C]', urgent24h: true };
+            }
+            return { text: `⏰ ${diffDays} hari lagi`, cls: 'bg-[#E6FAF8] text-[#248A83]', urgent24h: false };
+        }
 
         function getDateOffsetStr(daysFromNow) {
             const d = new Date();
@@ -466,30 +824,54 @@
             return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
         }
 
+        function getIndonesianDayName(dateStr) {
+            const d = new Date(dateStr + 'T00:00:00');
+            if (isNaN(d.getTime())) return '';
+            return HARI_INDO[d.getDay()];
+        }
+
         function setDefaultTomorrowDate() {
             selectedDeadlineDate = getDateOffsetStr(1);
             document.getElementById('custom-date-input').value = selectedDeadlineDate;
         }
 
         function loadFromStorage() {
+            const todayKey = getTodayKey();
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) {
-                    appState = JSON.parse(raw);
-                } else {
+                    const parsed = JSON.parse(raw);
                     appState = {
-                        tasks: createCuteSampleTasks(),
-                        honestCompletedCount: 2
+                        tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
+                        schedules: Array.isArray(parsed.schedules) ? parsed.schedules : [],
+                        honestCompletedCount: Number(parsed.honestCompletedCount) || 0,
+                        completedStepsTotal: Number(parsed.completedStepsTotal) || 0,
+                        focusSessionsToday: parsed.focusDateKey === todayKey ? (Number(parsed.focusSessionsToday) || 0) : 0,
+                        focusDateKey: todayKey
                     };
-                    saveToStorage();
+                } else {
+                    seedDefaultData();
                 }
             } catch (e) {
-                appState = { tasks: createCuteSampleTasks(), honestCompletedCount: 2 };
+                seedDefaultData();
             }
+        }
+
+        function seedDefaultData() {
+            appState = {
+                tasks: createCuteSampleTasks(),
+                schedules: createSampleSchedules(),
+                honestCompletedCount: 2,
+                completedStepsTotal: 2,
+                focusSessionsToday: 1,
+                focusDateKey: getTodayKey()
+            };
+            saveToStorage();
         }
 
         function saveToStorage() {
             try {
+                appState.focusDateKey = getTodayKey();
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
             } catch (e) {}
         }
@@ -517,81 +899,44 @@
                         { id: 'st-5', text: '2. Ngoding fungsi utamanya bertahap', done: false },
                         { id: 'st-6', text: '3. Run program, rapihin kode & kumpulin', done: false }
                     ]
+                },
+                {
+                    id: 'cute-3',
+                    title: 'Tugas Besar Proyek Kewarganegaraan (Web Civic Integrity)',
+                    category: '🚀 Tugas Besar',
+                    dueDate: getDateOffsetStr(6), // 6 hari lagi
+                    steps: [
+                        { id: 'st-7', text: '1. Pahami brief & bagi timeline pengerjaan', done: true },
+                        { id: 'st-8', text: '2. Kerjakan bagian inti / prototipe proyek', done: true },
+                        { id: 'st-9', text: '3. Uji hasil & rapikan dokumentasi/laporan', done: false },
+                        { id: 'st-10', text: '4. Review akhir & siapin presentasi/submit', done: false }
+                    ]
                 }
             ];
         }
 
-        // =====================================================================
-        // EKSPRESI & UCAPAN MASKOT BIMO
-        // =====================================================================
-        function updateBimoMood(mood, message) {
-            const speech = document.getElementById('bimo-speech');
-            const eyes = document.getElementById('bimo-eyes');
-            const mouth = document.getElementById('bimo-mouth');
-
-            speech.textContent = message;
-
-            if (mood === 'happy') {
-                // Mata melengkung senang ^ ^
-                eyes.innerHTML = `
-                    <path d="M26 37 Q30 32 34 37" stroke="#3D352E" stroke-width="3" stroke-linecap="round" fill="none"/>
-                    <path d="M46 37 Q50 32 54 37" stroke="#3D352E" stroke-width="3" stroke-linecap="round" fill="none"/>
-                `;
-                mouth.setAttribute('d', 'M34 44 Q40 52 46 44');
-            } else if (mood === 'focus') {
-                // Mata semangat berbinar
-                eyes.innerHTML = `
-                    <circle cx="30" cy="36" r="4" fill="#3D352E"/>
-                    <circle cx="31.5" cy="34.5" r="1.5" fill="#FFD166"/>
-                    <circle cx="50" cy="36" r="4" fill="#3D352E"/>
-                    <circle cx="51.5" cy="34.5" r="1.5" fill="#FFD166"/>
-                `;
-                mouth.setAttribute('d', 'M36 46 Q40 48 44 46');
-            } else {
-                // Normal ramah
-                eyes.innerHTML = `
-                    <circle cx="30" cy="36" r="3.5" fill="#3D352E"/>
-                    <circle cx="31.2" cy="34.8" r="1.2" fill="#FFFFFF"/>
-                    <circle cx="50" cy="36" r="3.5" fill="#3D352E"/>
-                    <circle cx="51.2" cy="34.8" r="1.2" fill="#FFFFFF"/>
-                `;
-                mouth.setAttribute('d', 'M35 45 Q40 50 45 45');
-            }
+        function createSampleSchedules() {
+            const todayName = HARI_INDO[new Date().getDay()];
+            const activeDay = todayName === 'Minggu' ? 'Senin' : todayName;
+            return [
+                { id: 'sch-1', day: activeDay, name: 'Kuliah Kewarganegaraan & Praktikum' },
+                { id: 'sch-2', day: 'Selasa', name: 'Kuliah Rangkaian Listrik + Rapat Himpunan' },
+                { id: 'sch-3', day: 'Kamis', name: 'Praktikum Pemrograman & Asistensi' }
+            ];
         }
 
         // =====================================================================
-        // PILIH KATEGORI & DEADLINE 1-TAP
-        // =====================================================================
-        function selectCategory(btn) {
-            selectedCategory = btn.getAttribute('data-cat');
-            document.querySelectorAll('.cat-chip').forEach(el => {
-                el.className = 'cat-chip px-3.5 py-2 rounded-2xl text-xs font-bold border-2 border-[#EFE8E0] bg-[#FAF6F2] text-cocoaLight hover:border-peach/50 transition';
-            });
-            btn.className = 'cat-chip px-3.5 py-2 rounded-2xl text-xs font-extrabold border-2 border-peach bg-[#FFF0EC] text-peachDark transition';
-        }
-
-        function selectQuickDeadline(btn, days) {
-            selectedDeadlineDate = getDateOffsetStr(days);
-            document.getElementById('custom-date-input').value = selectedDeadlineDate;
-
-            document.querySelectorAll('.dl-chip').forEach(el => {
-                el.className = 'dl-chip px-3.5 py-2 rounded-2xl text-xs font-bold border-2 border-[#EFE8E0] bg-[#FAF6F2] text-cocoaLight hover:border-mint/50 transition';
-            });
-            btn.className = 'dl-chip px-3.5 py-2 rounded-2xl text-xs font-extrabold border-2 border-mint bg-[#E6FAF8] text-[#248A83] transition';
-        }
-
-        function selectCustomDate(input) {
-            if (!input.value) return;
-            selectedDeadlineDate = input.value;
-            document.querySelectorAll('.dl-chip').forEach(el => {
-                el.className = 'dl-chip px-3.5 py-2 rounded-2xl text-xs font-bold border-2 border-[#EFE8E0] bg-[#FAF6F2] text-cocoaLight hover:border-mint/50 transition';
-            });
-        }
-
-        // =====================================================================
-        // TAMBAH TUGAS & OTOMATIS PECAH JADI 3 BITE-SIZED STEPS
+        // TAMBAH TUGAS & OTOMATIS PECAH JADI BITE-SIZED STEPS
         // =====================================================================
         function generateBiteSizedSteps(category) {
+            if (category.includes('Tugas Besar')) {
+                return [
+                    '1. Pahami brief & bagi timeline pengerjaan',
+                    '2. Kerjakan bagian inti / prototipe proyek',
+                    '3. Uji hasil & rapikan dokumentasi/laporan',
+                    '4. Review akhir & siapin presentasi/submit'
+                ];
+            }
             if (category.includes('Praktikum')) {
                 return [
                     '1. Baca modul & siapin bahan praktikum',
@@ -644,7 +989,7 @@
             input.value = '';
             renderAll();
 
-            updateBimoMood('happy', `Yeay! "${title}" udah Bimo pecah jadi 3 langkah kecil. Pasti kelar! ✨`);
+            updateBimoMood('happy', `Yeay! "${title}" udah Bimo pecah jadi ${stepTexts.length} langkah kecil. Pasti kelar! ✨`);
         });
 
         // =====================================================================
@@ -669,6 +1014,7 @@
         }
 
         function getCategoryBadgeStyle(cat) {
+            if (cat.includes('Tugas Besar')) return 'bg-[#FCE7F3] text-[#BE185D]';
             if (cat.includes('Praktikum')) return 'bg-[#FFF0EC] text-peachDark';
             if (cat.includes('Coding')) return 'bg-[#EEF4FF] text-[#3B76E1]';
             if (cat.includes('Makalah')) return 'bg-[#F3EEFF] text-[#7A5AF8]';
@@ -677,7 +1023,7 @@
 
         function escapeHtml(text) {
             const d = document.createElement('div');
-            d.textContent = text;
+            d.textContent = text || '';
             return d.innerHTML;
         }
 
@@ -685,22 +1031,27 @@
             document.getElementById('honest-count').textContent = appState.honestCompletedCount;
             document.getElementById('active-badge-count').textContent = `${appState.tasks.length} Tugas Aktif`;
 
+            renderUrgentBanner();
+            renderWeeklyTimeline();
+            updateLiveDeadlineScheduleHint();
+            renderSchedulePanel();
+            renderStatsAndGoal();
+
             const container = document.getElementById('task-cards-container');
 
             if (appState.tasks.length === 0) {
                 container.innerHTML = `
-                    <div class="bg-white rounded-3xl p-8 sm:p-10 border-2 border-dashed border-[#E6DCD2] text-center space-y-2">
+                    <div class="bg-white rounded-3xl p-8 sm:p-10 border-2 border-dashed border-[#E6DCD2] text-center space-y-3">
                         <div class="text-4xl">🎉🍵</div>
                         <h3 class="font-display text-lg font-bold text-cocoa">Semua Tugas Beres!</h3>
                         <p class="text-xs sm:text-sm font-semibold text-cocoaLight max-w-sm mx-auto">
-                            Mantap banget! Kalau ada tugas kuliah baru, tinggal ketik di kotak atas ya.
+                            Mantap banget! Ketik tugas baru di atas atau klik <strong>Muat Data Contoh</strong> kalau mau coba fitur demo.
                         </p>
                     </div>
                 `;
                 return;
             }
 
-            // Urutkan dari deadline terdekat
             const sorted = [...appState.tasks].sort((a, b) => a.dueDate.localeCompare(b.dueDate));
 
             container.innerHTML = sorted.map(task => {
@@ -708,10 +1059,11 @@
                 const catStyle = getCategoryBadgeStyle(task.category);
                 const doneSteps = task.steps.filter(s => s.done).length;
                 const totalSteps = task.steps.length;
+                const { dayName, daySchedules } = getDayScheduleInfo(task.dueDate);
+                const hasNote = task.toughNote && task.toughNote.trim().length > 0;
 
                 return `
                     <article class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-[#F2EAE1] shadow-bubbly space-y-4 animate-pop">
-                        <!-- Header Kartu -->
                         <div class="flex items-start justify-between gap-3">
                             <div class="space-y-1.5">
                                 <div class="flex flex-wrap items-center gap-2">
@@ -721,6 +1073,11 @@
                                     <span class="text-xs font-extrabold px-3 py-1 rounded-full ${badge.cls}">
                                         ${badge.text}
                                     </span>
+                                    ${daySchedules.length > 0 ? `
+                                        <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#FFF6DB] text-[#9A7414]">
+                                            ⚠️ ${dayName} ada ${daySchedules.length} jadwal
+                                        </span>
+                                    ` : ''}
                                 </div>
                                 <h3 class="font-display text-lg sm:text-xl font-bold text-cocoa leading-snug">
                                     ${escapeHtml(task.title)}
@@ -750,17 +1107,32 @@
                             `).join('')}
                         </div>
 
-                        <!-- Footer Kartu: Progres Kecil & Tombol Selesaiin Mandiri -->
-                        <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <!-- Preview Catatan Poin Susah Jika Ada -->
+                        ${hasNote ? `
+                            <div class="px-3.5 py-2.5 rounded-2xl bg-[#FFFDF4] border border-[#FFE5A0] text-xs font-bold text-cocoaLight">
+                                <span class="text-[#9A7414] font-extrabold">📝 Catatan Poin Susah:</span> ${escapeHtml(task.toughNote)}
+                            </div>
+                        ` : ''}
+
+                        <!-- Footer Kartu -->
+                        <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                             <span class="text-xs font-extrabold text-cocoaLight">
                                 Langkah selesai: <span class="text-mintDark">${doneSteps} dari ${totalSteps}</span>
                             </span>
 
-                            <button type="button" onclick="openPledgeModal('${task.id}')"
-                                class="btn-bouncy px-5 py-2.5 rounded-2xl bg-mint hover:bg-mintDark text-white font-display text-sm font-semibold shadow-btn-mint flex items-center justify-center gap-1.5">
-                                <span>🎉</span>
-                                <span>Selesaiin Mandiri!</span>
-                            </button>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="openHealthyHelpModal('${task.id}')"
+                                    class="btn-bouncy px-3.5 py-2.5 rounded-2xl bg-[#EEF4FF] hover:bg-[#E0ECFF] border-2 border-[#D2E3FF] text-xs font-extrabold text-[#2D5FB8] flex items-center gap-1.5">
+                                    <span>🤝</span>
+                                    <span>Bantuan Belajar Sehat${hasNote ? ' •' : ''}</span>
+                                </button>
+
+                                <button type="button" onclick="openPledgeModal('${task.id}')"
+                                    class="btn-bouncy px-4 py-2.5 rounded-2xl bg-mint hover:bg-mintDark text-white font-display text-sm font-semibold shadow-btn-mint flex items-center justify-center gap-1.5">
+                                    <span>🎉</span>
+                                    <span>Selesaiin Mandiri!</span>
+                                </button>
+                            </div>
                         </div>
                     </article>
                 `;
@@ -768,7 +1140,7 @@
         }
 
         // =====================================================================
-        // INTERAKSI CHECKBOX, IKRAR MANDIRI & CONFETTI
+        // INTERAKSI CHECKBOX, BANTUAN BELAJAR SEHAT & IKRAR MANDIRI
         // =====================================================================
         function toggleStep(taskId, stepId) {
             const task = appState.tasks.find(t => t.id === taskId);
@@ -777,13 +1149,16 @@
             if (!step) return;
 
             step.done = !step.done;
-            saveToStorage();
-            renderAll();
-
             if (step.done) {
+                appState.completedStepsTotal += 1;
                 playSoftPopSound();
                 updateBimoMood('happy', 'Keren!! Satu langkah kecil berhasil dicicil sendiri! 🌟');
+            } else {
+                appState.completedStepsTotal = Math.max(0, appState.completedStepsTotal - 1);
             }
+
+            saveToStorage();
+            renderAll();
         }
 
         function deleteTask(taskId) {
@@ -792,6 +1167,34 @@
             renderAll();
         }
 
+        // Bantuan Belajar Sehat Modal
+        function openHealthyHelpModal(taskId) {
+            const task = appState.tasks.find(t => t.id === taskId);
+            if (!task) return;
+            activeHelpTaskId = taskId;
+            document.getElementById('help-task-subtitle').textContent = `Tugas: ${task.title}`;
+            document.getElementById('tough-note-textarea').value = task.toughNote || '';
+            document.getElementById('healthy-help-modal').classList.remove('hidden');
+        }
+
+        function closeHealthyHelpModal() {
+            activeHelpTaskId = null;
+            document.getElementById('healthy-help-modal').classList.add('hidden');
+        }
+
+        function saveToughNote() {
+            if (!activeHelpTaskId) return;
+            const task = appState.tasks.find(t => t.id === activeHelpTaskId);
+            if (!task) return;
+
+            task.toughNote = document.getElementById('tough-note-textarea').value.trim();
+            saveToStorage();
+            closeHealthyHelpModal();
+            renderAll();
+            updateBimoMood('happy', 'Catatan poin susah tersimpan! Enak buat diskusi bareng teman atau tanya dosen/asprak 💡');
+        }
+
+        // Ikrar Mandiri Modal
         function openPledgeModal(taskId) {
             const task = appState.tasks.find(t => t.id === taskId);
             if (!task) return;
@@ -832,6 +1235,136 @@
         }
 
         // =====================================================================
+        // JADWAL KULIAH, PRAKTIKUM & ORGANISASI MINGGUAN
+        // =====================================================================
+        document.getElementById('schedule-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const day = document.getElementById('sched-day').value;
+            const nameInput = document.getElementById('sched-name');
+            const name = nameInput.value.trim();
+            if (!name) return;
+
+            appState.schedules.push({
+                id: 'sch-' + Date.now(),
+                day,
+                name
+            });
+            saveToStorage();
+            nameInput.value = '';
+            renderAll();
+            updateBimoMood('happy', `Jadwal "${name}" di hari ${day} udah masuk! Sekarang kelihatan deh mana hari yang padat 📅`);
+        });
+
+        function deleteSchedule(id) {
+            appState.schedules = appState.schedules.filter(s => s.id !== id);
+            saveToStorage();
+            renderAll();
+        }
+
+        function renderSchedulePanel() {
+            const summaryEl = document.getElementById('busy-days-summary');
+            const listEl = document.getElementById('schedule-list');
+
+            const orderedDays = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            const busyDays = orderedDays.filter(d => appState.schedules.some(s => s.day === d));
+            const freeDays = orderedDays.filter(d => !appState.schedules.some(s => s.day === d));
+
+            summaryEl.innerHTML = `
+                <div><span class="text-peachDark font-extrabold">🔥 Hari Berjadwal:</span> ${busyDays.length ? busyDays.join(', ') : 'Belum ada'}</div>
+                <div class="mt-1"><span class="text-[#248A83] font-extrabold">🌿 Hari Kosong Jadwal:</span> ${freeDays.length ? freeDays.join(', ') : 'Penuh semua!'}</div>
+            `;
+
+            if (appState.schedules.length === 0) {
+                listEl.innerHTML = `<p class="text-xs font-semibold text-cocoaLight text-center py-2">Belum ada jadwal kuliah/praktikum tersimpan.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = appState.schedules.map(sc => `
+                <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-[#FAF6F2] text-xs">
+                    <div class="truncate">
+                        <span class="font-extrabold text-peachDark">${escapeHtml(sc.day)}:</span>
+                        <span class="font-bold text-cocoa">${escapeHtml(sc.name)}</span>
+                    </div>
+                    <button type="button" onclick="deleteSchedule('${sc.id}')" title="Hapus jadwal"
+                        class="text-cocoaLight hover:text-peachDark font-extrabold px-1.5 shrink-0">✕</button>
+                </div>
+            `).join('');
+        }
+
+        // =====================================================================
+        // STATISTIK, TARGET HARIAN & EXPORT RINGKASAN UJI COBA
+        // =====================================================================
+        function renderStatsAndGoal() {
+            const targetSessions = 2;
+            const doneSessions = appState.focusSessionsToday;
+            const pct = Math.min(100, Math.round((doneSessions / targetSessions) * 100));
+
+            document.getElementById('daily-focus-label').textContent = `${doneSessions} / ${targetSessions} Sesi`;
+            document.getElementById('daily-focus-bar').style.width = `${pct}%`;
+
+            document.getElementById('stat-honest').textContent = appState.honestCompletedCount;
+            document.getElementById('stat-steps').textContent = appState.completedStepsTotal;
+            document.getElementById('stat-focus-mins').textContent = `${doneSessions * 25}m`;
+        }
+
+        function buildTrialSummaryText() {
+            const activeTasks = appState.tasks.length;
+            const urgentCount = appState.tasks.filter(t => getDeadlineBadgeInfo(t.dueDate).urgent24h).length;
+            const notesCount = appState.tasks.filter(t => t.toughNote && t.toughNote.trim().length > 0).length;
+            const nowStr = new Date().toLocaleString('id-ID');
+
+            return [
+                'RINGKASAN UJI COBA CHRONOINTEGRITY (TEMAN NUGAS ANTI-JOKI)',
+                'Proyek Kewarganegaraan - Kelompok 5 (S1 Teknik Biomedis, FTE Telkom University)',
+                `Waktu Ringkasan: ${nowStr}`,
+                '------------------------------------------------------------',
+                `- Tugas Selesai Mandiri (Streak Jujur): ${appState.honestCompletedCount}`,
+                `- Langkah Kecil (Sub-task) Selesai: ${appState.completedStepsTotal}`,
+                `- Sesi Fokus Hari Ini: ${appState.focusSessionsToday} sesi (${appState.focusSessionsToday * 25} menit)`,
+                `- Tugas Aktif Tercatat: ${activeTasks} (Mendesak <24 jam: ${urgentCount})`,
+                `- Jadwal Kuliah/Praktikum Tercatat: ${appState.schedules.length} item`,
+                `- Tugas dengan Catatan Poin Susah (Bantuan Belajar Sehat): ${notesCount}`,
+                '------------------------------------------------------------',
+                'Catatan: Aplikasi membantu memecah tugas, mengecek kepadatan jadwal, menyediakan alternatif belajar sehat (diskusi teman / tanya dosen-asprak), dan mendorong pengerjaan mandiri.'
+            ].join('\n');
+        }
+
+        function downloadTrialSummary() {
+            const text = buildTrialSummaryText();
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `ringkasan-ujicoba-chronointegrity-${getTodayKey()}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            const fb = document.getElementById('export-feedback');
+            fb.textContent = '✅ File ringkasan (.txt) berhasil diunduh!';
+            fb.classList.remove('hidden');
+        }
+
+        function copyTrialSummary() {
+            const text = buildTrialSummaryText();
+            const fb = document.getElementById('export-feedback');
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                fb.textContent = '✅ Ringkasan uji coba berhasil disalin ke clipboard!';
+                fb.classList.remove('hidden');
+            } catch (e) {
+                fb.textContent = '⚠️ Gagal menyalin otomatis, coba pakai Download Ringkasan (.txt).';
+                fb.classList.remove('hidden');
+            }
+        }
+
+        // =====================================================================
         // TEMAN FOKUS 25 MENIT & SUARA HUJAN LEMBUT (WEB AUDIO API)
         // =====================================================================
         const BIMO_FOCUS_QUOTES = [
@@ -847,7 +1380,7 @@
             document.getElementById('cozy-timer-display').textContent =
                 `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 
-            const circumference = 477.52; // 2 * pi * 76
+            const circumference = 477.52;
             const offset = circumference - (timerSecondsLeft / TOTAL_FOCUS_SEC) * circumference;
             document.getElementById('cozy-timer-ring').style.strokeDashoffset = offset;
         }
@@ -881,13 +1414,16 @@
                 } else {
                     pauseCozyTimer();
                     timerSecondsLeft = TOTAL_FOCUS_SEC;
+                    appState.focusSessionsToday += 1;
+                    saveToStorage();
                     updateTimerVisual();
+                    renderStatsAndGoal();
                     playHappyChime();
                     launchConfetti();
                     document.getElementById('cozy-timer-tag').textContent = 'Selesai! Istirahat Yuk~';
                     document.getElementById('bimo-timer-quote').textContent =
                         '"Yeay 25 menit selesai! Regangin badan & minum air dulu ya~ 🥤"';
-                    updateBimoMood('happy', 'Mantap! Sesi fokus 25 menit selesai! 🎉');
+                    updateBimoMood('happy', 'Mantap! Sesi fokus 25 menit selesai & targetmu nambah! 🎉');
                 }
             }, 1000);
         }
@@ -914,7 +1450,6 @@
             updateBimoMood('normal', 'Hai! Aku Bimo 👋 Yuk cicil tugas bareng pelan-pelan, tanpa joki!');
         }
 
-        // Web Audio API: Suara Hujan Lembut (Pink Noise Filtered)
         function ensureAudioContext() {
             if (!audioCtx) {
                 const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -1012,7 +1547,7 @@
         }
 
         // =====================================================================
-        // MODAL TENTANG PROYEK & DEMO
+        // MODAL TENTANG PROYEK, DATA CONTOH & RESET DATA
         // =====================================================================
         function openProjectModal() {
             document.getElementById('project-modal').classList.remove('hidden');
@@ -1022,21 +1557,26 @@
             document.getElementById('project-modal').classList.add('hidden');
         }
 
-        function loadDemoSampleTasks() {
-            appState.tasks = createCuteSampleTasks();
-            saveToStorage();
+        function loadDemoSampleTasks(fromHeader) {
+            seedDefaultData();
             renderAll();
-            closeProjectModal();
-            updateBimoMood('happy', 'Contoh tugas kuliah sudah siap buat demo! Yuk dicoba~ ✨');
+            if (!fromHeader) closeProjectModal();
+            updateBimoMood('happy', 'Data contoh sudah dimuat! Ada tugas <24 jam, jadwal kuliah, & catatan belajar sehat ✨');
         }
 
-        function resetAllTasksToEmpty() {
-            appState.tasks = [];
-            appState.honestCompletedCount = 0;
+        function resetAllData() {
+            appState = {
+                tasks: [],
+                schedules: [],
+                honestCompletedCount: 0,
+                completedStepsTotal: 0,
+                focusSessionsToday: 0,
+                focusDateKey: getTodayKey()
+            };
             saveToStorage();
             renderAll();
             closeProjectModal();
-            updateBimoMood('normal', 'Daftar sudah bersih! Siap nambah tugas baru 👋');
+            updateBimoMood('normal', 'Semua data sudah di-reset bersih! Siap mulai dari nol 👋');
         }
     </script>
 </body>
